@@ -1,0 +1,294 @@
+{
+  "info": {
+    "_postman_id": "6172dbdf-7259-47f3-b088-db61cf236027",
+    "name": "EFREI_TMDB_GALYSTAN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37489260"
+  },
+  "item": [
+    {
+      "name": "1.1 - Recherche par titre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/movie?query=Inception",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "search",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "Inception"
+            }
+          ]
+        },
+        "description": "Recherche un film par titre avec le paramètre `query`. Le champ `results[].id` contient l’identifiant TMDB du film."
+      },
+      "response": []
+    },
+    {
+      "name": "1.2 - Films avec filtres",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/discover/movie?primary_release_year=2010&vote_average.gte=7&vote_count.gte=100",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "discover",
+            "movie"
+          ],
+          "query": [
+            {
+              "key": "primary_release_year",
+              "value": "2010"
+            },
+            {
+              "key": "vote_average.gte",
+              "value": "7"
+            },
+            {
+              "key": "vote_count.gte",
+              "value": "100"
+            }
+          ]
+        },
+        "description": "Recherche des films de 2010 ayant une note moyenne d’au moins 7 et au moins 100 votes."
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Détails d’un film",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/27205?append_to_response=credits",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "27205"
+          ],
+          "query": [
+            {
+              "key": "append_to_response",
+              "value": "credits"
+            }
+          ]
+        },
+        "description": "Récupère les détails du film à partir de son identifiant TMDB. Le paramètre `append_to_response=credits` ajoute la distribution."
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Recherche d’un acteur",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/person?query=Leonardo DiCaprio",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "search",
+            "person"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "Leonardo DiCaprio"
+            }
+          ]
+        },
+        "description": "Recherche Leonardo DiCaprio avec le paramètre `query` et récupère son identifiant TMDB dans les résultats."
+      },
+      "response": []
+    },
+    {
+      "name": "4 - Filmographie",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/person/6193/movie_credits",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "person",
+            "6193",
+            "movie_credits"
+          ]
+        },
+        "description": "Récupère les crédits cinéma de l’acteur. Le tableau `cast` contient les films dans lesquels il apparaît."
+      },
+      "response": []
+    },
+    {
+      "name": "5 - Films populaires - Page 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/popular?page=1",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Récupère la page 1 des films classés par popularité. Les pages 1 et 2 permettent de relever les 30 premiers films. Pour la deuxième requête, remplace « page 1 » par « page 2 » dans la première phrase."
+      },
+      "response": []
+    },
+    {
+      "name": "5 - Films populaires - Page 2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/popular?page=2",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6 - Détails - Inception",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/27205",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "27205"
+          ]
+        },
+        "description": "Récupère la note moyenne (`vote_average`) et la popularité (`popularity`) de `Inception` à partir de son identifiant TMDB."
+      },
+      "response": []
+    },
+    {
+      "name": "6 - Détails - Mickey's Safety Club",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/642488",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "642488"
+          ]
+        },
+        "description": "Récupère la note moyenne (`vote_average`) et la popularité (`popularity`) de Mickey's Safety Club à partir de son identifiant TMDB."
+      },
+      "response": []
+    },
+    {
+      "name": "6 - Détails - Scorsese's GoodFellas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/696842",
+          "protocol": "https",
+          "host": [
+            "api",
+            "themoviedb",
+            "org"
+          ],
+          "path": [
+            "3",
+            "movie",
+            "696842"
+          ]
+        },
+        "description": "Récupère la note moyenne (`vote_average`) et la popularité (`popularity`) de Scorsese's GoodFellas à partir de son identifiant TMDB."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{tmdb_token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
